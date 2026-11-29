@@ -10,4 +10,7 @@ Identificador task/N. Registrar enlace al PR en el Issue privado; no publicar da
 - [ ] Reservas y dependencias verificadas
 - [ ] Contratos compatibles si aplica
 
+## Nota para el changelog
+Una o dos líneas aptas para consolidar (el PR no edita `CHANGELOG.md`).
+
 ## Riesgos y despliegue

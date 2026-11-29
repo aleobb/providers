@@ -48,3 +48,6 @@ Una entrada por cambio, la más reciente arriba. El historial anterior está en 
 
 ## 2026-11-21 — Se elimina el flujo mensual «Descargar Facturas»
 - Se borra `.github/workflows/descargar-facturas.yml` (cron del día 5 con credenciales planas en Secrets); lo reemplaza la interfaz web de ejecuciones.
+
+
+- 2026-11-28: metodología colaborativa (#1).

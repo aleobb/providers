@@ -6,6 +6,7 @@ Identificador task/N. Registrar enlace al PR en el Issue privado; no publicar da
 ## Pruebas
 - [ ] pytest y comprobaciones aplicables
 - [ ] Documentación afectada actualizada
+- [ ] Cuerpo del Issue actualizado (Estado y sección Avance)
 - [ ] Reservas y dependencias verificadas
 - [ ] Contratos compatibles si aplica
 

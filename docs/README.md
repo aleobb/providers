@@ -18,10 +18,12 @@ Este repo tiene su **propia fuente documental, independiente** del repo `aleobb/
 | [PORTALES.md](PORTALES.md) | Notas de cada portal y cómo agregar uno | Tocar un portal o sumar otro |
 | [OPERACIONES.md](OPERACIONES.md) | VM Oracle, KasmVNC, túnel, comandos aprobados, workflows, ejecuciones fallidas, rotación de claves | Operar la VM o el agente |
 | [DECISIONES.md](DECISIONES.md) | Decisiones vigentes, descartes y riesgos aceptados | Saber por qué es así |
-| [PENDIENTES.md](PENDIENTES.md) | Backlog y datos por verificar | Saber qué falta |
+| [PENDIENTES.md](PENDIENTES.md) | Referencia histórica; backlog en Issues centrales | Consultar tareas |
 
 ## Reglas
 1. Cada dato vive en **un solo documento** de este repo; los demás lo enlazan.
 2. Frontmatter obligatorio (con `resumen`) y un **TL;DR** al inicio de cada sección.
 3. Lo histórico se consulta en Git; aquí no se acumula.
 4. `⚠` marca lo no verificado; nunca se documentan valores de secretos (lo valida `tools/docs_check.py` en CI).
+
+Protocolo y contratos globales: repositorio privado finanzas, docs/COLABORACION.md y docs/CONTRATOS.md.

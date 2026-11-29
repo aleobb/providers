@@ -2,7 +2,7 @@
 
 Repo `aleobb/providers` (rama **`master`**): descarga facturas de portales de servicios y tarjetas (CLI Python + Playwright), y contiene el **agente** que atiende los pedidos de la interfaz web del repo `aleobb/finanzas` y los comandos aprobados de la VM Oracle. Un único usuario: Ale. Idioma de trabajo: **español**. Respuestas concisas y directas.
 
-Este repo es **autosuficiente**: toda su documentación está aquí. Solo la base de datos (esquema, migraciones) y la web las define `aleobb/finanzas`.
+Este repo mantiene documentación técnica propia: toda su documentación está aquí. Solo la base de datos (esquema, migraciones) y la web las define `aleobb/finanzas`.
 
 ## Qué leer según la tarea (no leas todo)
 Cada documento tiene `resumen` en el frontmatter y un **TL;DR** por sección.
@@ -13,19 +13,19 @@ Cada documento tiene `resumen` en el frontmatter y un **TL;DR** por sección.
 | Tocar un portal o agregar uno nuevo | `docs/PORTALES.md` |
 | Operar la VM, el agente, los workflows, los comandos aprobados o rotar claves | `docs/OPERACIONES.md` |
 | Saber por qué algo es como es | `docs/DECISIONES.md` |
-| Saber qué falta | `docs/PENDIENTES.md` |
+| Saber qué falta | [Issues centrales](https://github.com/aleobb/finanzas/issues) |
 | Cambios recientes | `CHANGELOG.md` (lo más reciente arriba) |
 
 Índice: `docs/README.md`. Uso rápido y puesta en marcha: `README.md`. `CLAUDE.md` y `.github/copilot-instructions.md` apuntan a este archivo, para las herramientas que no lo leen solas.
 
 ## Protocolo de cambios (obligatorio)
-1. Partir **siempre del repo** (clonar con el token que Ale pega en el chat; con git local en la PC, las credenciales de la PC); nunca de zips viejos. Ale trabaja solo y en secuencia desde distintas IAs: al empezar, leer los últimos commits y la cabecera de `CHANGELOG.md` para saber qué hizo la IA anterior.
-2. Antes de cerrar: `python -m pytest` y `git diff --check` (línea base 2026-11-19: 200 pasaron, 30 omitidos).
-3. Actualizar `CHANGELOG.md` (una entrada por cambio, la más reciente arriba) y el documento de `docs/` afectado **en el mismo commit**. No dupliques información entre documentos.
-4. Commit y push directo a `master`, **sin ramas ni PRs**, sea cual sea la IA o persona. Si el push es rechazado: `git pull --rebase`, verificar de nuevo y reintentar; nunca `--force`. Mantener actualizados ambos repos: cada cambio se commitea y se sube. Commits en español con prefijo (`Providers: …`, `Docs: …`, `CI: …`).
-5. Los cambios **solo agregan funciones**: no cambian la forma de ejecutar desde la consola local.
-6. Si un cambio toca tablas, columnas o buckets que usa este repo (`docs/TECNICO.md` §9), coordinarlo con `aleobb/finanzas`.
-7. Cierre de sesión: lo hecho → `CHANGELOG.md`; lo pendiente de este repo → `docs/PENDIENTES.md`; las decisiones → `docs/DECISIONES.md`. La memoria del asistente guarda solo punteros a estos archivos.
+- Antes de editar, leer [protocolo común](https://github.com/aleobb/finanzas/blob/main/docs/COLABORACION.md), [Issues centrales](https://github.com/aleobb/finanzas/issues) y [Project](https://github.com/users/aleobb/projects/1). Consultar ramas y PRs de ambos repos. No depender de la memoria del chat.
+- Registrar Issue, ejecutor único, alcance, dependencias y estado. Reservar creando sin sobrescribir task/N en finanzas; crear la rama homónima en providers si aplica. Confirmar ausencia de solapamientos y respetar reservas. No retomar una rama ajena sin transferencia explícita. Clones/worktrees separados.
+- Desarrollar solo dentro del alcance, preservar compatibilidad, publicar commits en rama y abrir PR. No push directo ni force push. Actualizar respecto de la principal, revisar diff y CI, integrar autónomamente por squash cuando esté disponible; no se requiere aprobación de otro agente. No cambiar las autorizaciones operativas existentes.
+- Ejecutar las pruebas correspondientes antes del merge. No probar escrituras involuntarias sobre producción. Consultar [contratos](https://github.com/aleobb/finanzas/blob/main/docs/CONTRATOS.md) para cambios compartidos.
+- Actualizar documentación afectada y CHANGELOG para cambios relevantes al integrar, no duplicar backlog. Registrar avances y bloqueos en el Issue. Verificar despliegue aplicable y cerrar Issue manualmente solo al completar todos los PRs. Liberar reserva y eliminar rama cuando sea posible.
+- Si se interrumpe la sesión, publicar avances, SHA, pruebas y próximo paso; transferir o liberar reserva explícitamente.
+- Providers: python -m pytest y git diff --check; preservar ejecución por consola.
 
 ## Reglas de diseño (frontera de proveedores)
 - `core/` e `integrations/` son **agnósticos**: sin ramas, búsquedas, etiquetas, nombres de variables de entorno ni casos especiales por nombre de proveedor.

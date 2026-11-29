@@ -20,12 +20,12 @@ Cada documento tiene `resumen` en el frontmatter y un **TL;DR** por sección.
 
 ## Protocolo de cambios (obligatorio)
 - Antes de editar, leer [protocolo común](https://github.com/aleobb/finanzas/blob/main/docs/COLABORACION.md), [Issues centrales](https://github.com/aleobb/finanzas/issues) y [Project](https://github.com/users/aleobb/projects/1). Consultar ramas y PRs de ambos repos. No depender de la memoria del chat.
-- Registrar Issue, ejecutor único, alcance, dependencias y estado. Reservar creando sin sobrescribir task/N en finanzas; crear la rama homónima en providers si aplica. Confirmar ausencia de solapamientos y respetar reservas. No retomar una rama ajena sin transferencia explícita. Clones/worktrees separados.
+- Registrar Issue, ejecutor único, alcance, dependencias y estado. Reservar creando sin sobrescribir task/N en finanzas; crear la rama homónima en providers si aplica. Confirmar ausencia de solapamientos y respetar reservas. No retomar una rama ajena sin transferencia explícita. Clones/worktrees separados. Mecánica con el conector o la API de GitHub, scripts de apoyo (`scripts/ia/` en finanzas), conflictos con la principal y cierre de Issues (Estado Terminado y sección Avance, modelo #17): [COLABORACION §5](https://github.com/aleobb/finanzas/blob/main/docs/COLABORACION.md).
 - Desarrollar solo dentro del alcance, preservar compatibilidad, publicar commits en rama y abrir PR. No push directo ni force push. Actualizar respecto de la principal, revisar diff y CI, integrar autónomamente por squash cuando esté disponible; no se requiere aprobación de otro agente. No cambiar las autorizaciones operativas existentes.
 - Ejecutar las pruebas correspondientes antes del merge. No probar escrituras involuntarias sobre producción. Consultar [contratos](https://github.com/aleobb/finanzas/blob/main/docs/CONTRATOS.md) para cambios compartidos.
-- Actualizar documentación afectada y CHANGELOG para cambios relevantes al integrar, no duplicar backlog. Registrar avances y bloqueos en el Issue. Verificar despliegue aplicable y cerrar Issue manualmente solo al completar todos los PRs. Liberar reserva y eliminar rama cuando sea posible.
+- Actualizar documentación afectada. No editar `CHANGELOG.md` en cada PR: incluir en la descripción una nota para el changelog, que se consolida después (COLABORACION §3). No duplicar backlog. Registrar avances y bloqueos en el Issue. Verificar despliegue aplicable y cerrar Issue manualmente solo al completar todos los PRs. Liberar reserva y eliminar rama cuando sea posible.
 - Si se interrumpe la sesión, publicar avances, SHA, pruebas y próximo paso; transferir o liberar reserva explícitamente.
-- Providers: python -m pytest y git diff --check; preservar ejecución por consola.
+- Providers: python -m pytest, git diff --check y `python tools/docs_check.py` si se tocan `.md`; preservar ejecución por consola.
 
 ## Reglas de diseño (frontera de proveedores)
 - `core/` e `integrations/` son **agnósticos**: sin ramas, búsquedas, etiquetas, nombres de variables de entorno ni casos especiales por nombre de proveedor.

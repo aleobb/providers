@@ -2,7 +2,7 @@
 id: PRV-OPS
 titulo: Operaciones de providers (agente, VM Oracle y workflows)
 estado: vigente
-ultima_revision: 2026-11-22
+ultima_revision: 2026-11-29
 resumen: Cómo operar el agente de providers: instalación y mantenimiento de la VM Oracle (KasmVNC, Cloudflare Tunnel, navegador, comandos con aprobación), línea base verificada de la VM, workflows de GitHub Actions, alta de portales y perfiles, ejecuciones fallidas y rotación de claves.
 fuentes: [deploy/oracle (scripts), workflows, línea base de la VM del 2026-11-21, README anterior de deploy/oracle]
 relacionados: [PRV-TEC, PRV-POR, PRV-DEC, PRV-PEN]
@@ -54,10 +54,10 @@ Línea base verificada el **2026-11-21** (comando de solo lectura aprobado desde
 - Para depurar: pedir Debug/Ingresar desde la web con el agente activo y mirar el navegador por KasmVNC. `--supabase` y `--perfil` no leen credenciales de Supabase.
 
 ## 5. Comandos de la VM con aprobación
-> **TL;DR:** Claude inserta una fila en `vm_comandos`, Ale la aprueba en `/vm-comandos` (web de finanzas), el agente la ejecuta una vez y Claude lee el resultado. Claude no puede aprobar.
+> **TL;DR:** Claude inserta una fila en `vm_comandos`, Ale la aprueba en `/vm-comandos` (web de finanzas), el agente la ejecuta una vez y Claude lee el resultado. Claude no puede aprobar. Flujo y reglas de aprobación completos: finanzas `docs/OPERACIONES.md` §2.
 
-- Solicitar: `insert into public.vm_comandos (comando, motivo, timeout_s) values (…) returning id;` (1–20 000 caracteres; `timeout_s` 5–1800; una acción por comando, de solo lectura cuando alcance). Leer: `select estado, codigo_salida, salida from public.vm_comandos where id = <id>;`.
-- Estados: `solicitado` → `aprobado` → `ejecutando` → `ok`/`error`; `rechazado`; `expirado` (venció la aprobación). Límites y modelo de firma: `TECNICO.md` §5.
+- Solicitar: `insert into public.vm_comandos (comando, motivo, timeout_s) values ($c$<comando>$c$, '<motivo>', 60) returning id;` (el dollar-quoting `$c$` evita problemas de comillas; 1–20 000 caracteres; `timeout_s` 5–1800; una acción por comando, de solo lectura cuando alcance). Leer: `select estado, codigo_salida, salida from public.vm_comandos where id = <id>;`.
+- Estados: `solicitado` → `aprobado` → `ejecutando` → `ok`/`error`; `rechazado` (no insistir: preguntar a Ale por qué); `expirado` (venció la aprobación). Límites y modelo de firma: `TECNICO.md` §5.
 - **No hacer:** rotar `VM_APPROVAL_KEY` por este canal (la clave nueva quedaría en `salida` sin redactar: borrar la línea de `~/.providers-agent.env` y correr `configurar-aprobacion.sh` desde la terminal del escritorio); imprimir `~/.providers-agent.env` (usar `sed -E 's/=.*/=<oculto>/'`); pegar credenciales de terceros; tocar `authorized_keys` sin verificación independiente.
 - Revisar antes de aprobar (Ale): `sudo`, `rm -rf`, `curl … | bash`, `chmod/chown` masivos, cambios en `~/.ssh`, en el env del agente, servicios o firewall, y todo lo que imprima secretos.
 - Fallas: queda `aprobado` ⇒ agente caído o VM apagada; `expirado` ⇒ volver a pedir; `error` con «Interrumpido» ⇒ reinició el agente (esperado); timeout ⇒ subir `timeout_s` o dividir.

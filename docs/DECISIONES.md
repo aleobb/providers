@@ -24,10 +24,10 @@ relacionados: [PRV-TEC, PRV-OPS, PRV-PEN]
 | P-05 | **Agente portable** (PC y VM) con GitHub Actions de respaldo para portales de nube sin 2FA | aceptado | 2026-11 |
 | P-06 | **Escritorio KasmVNC** tras Cloudflare Tunnel + Access (sin noVNC); SSH 22 de respaldo | aceptado | 2026-11-16 |
 | P-07 | **Comandos de la VM con aprobación humana y firma HMAC**, un solo uso | aceptado | 2026-11-17 |
-| P-08 | **Rama `master`**, push directo, sin PRs; los cambios solo agregan funciones (no alteran la ejecución por consola) | aceptado | 2026-11-15 |
+| P-08 | Rama master; ramas task/N, PR y pruebas antes de integrar; preservar CLI | aceptado | 2026-11-28 |
 | P-09 | **Logs de ejecución en Supabase** (`ejecucion_logs` + bucket); en la VM, journal | aceptado (límites ⚠) | 2026-11 |
 | P-10 | **La sincronización nunca crea conceptos**; un comprobante = concepto + vencimiento actual | aceptado | 2026-11 |
-| P-11 | **Autonomía documental:** este repo mantiene su propia documentación (aunque repita algo de finanzas) | aceptado | 2026-11-21 |
+| P-11 | Documentación técnica propia; colaboración, contratos y backlog centralizados en finanzas | aceptado | 2026-11-28 |
 
 ## 2. Descartado (una línea)
 > **TL;DR:** lo siguiente se evaluó y se descartó.

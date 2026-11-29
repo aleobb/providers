@@ -2,7 +2,7 @@
 id: PRV-00
 titulo: Índice de la documentación de providers
 estado: vigente
-ultima_revision: 2026-11-21
+ultima_revision: 2026-11-29
 resumen: Índice de los cinco documentos de providers (técnico, portales, operaciones, decisiones, pendientes) y reglas para mantenerlos sin duplicar información.
 fuentes: [repo providers]
 relacionados: [PRV-TEC, PRV-POR, PRV-OPS, PRV-DEC, PRV-PEN]
@@ -10,7 +10,7 @@ relacionados: [PRV-TEC, PRV-POR, PRV-OPS, PRV-DEC, PRV-PEN]
 
 # Documentación de providers
 
-Este repo tiene su **propia fuente documental, independiente** del repo `aleobb/finanzas` (aunque algún dato se repita). Describe solo la versión productiva actual. Si sos una IA, leé primero `AGENTS.md` (raíz).
+Este repo es la fuente de verdad de su documentación técnica específica. El protocolo y los contratos globales pertenecen al repo privado `aleobb/finanzas`; evitar duplicarlos. Describe solo la versión productiva actual. Si sos una IA, leé primero `AGENTS.md` (raíz).
 
 | Documento | Para qué | Cuándo leerlo |
 |---|---|---|
@@ -25,5 +25,6 @@ Este repo tiene su **propia fuente documental, independiente** del repo `aleobb/
 2. Frontmatter obligatorio (con `resumen`) y un **TL;DR** al inicio de cada sección.
 3. Lo histórico se consulta en Git; aquí no se acumula.
 4. `⚠` marca lo no verificado; nunca se documentan valores de secretos (lo valida `tools/docs_check.py` en CI).
+5. Cada PR pasa pytest y Docs check, declara `## Impacto documental` y enumera los documentos modificados o justifica por qué no hay impacto. Actualizar también `ultima_revision` de los documentos afectados. En este repositorio público no publicar información privada; los cambios globales se documentan en Finanzas.
 
 Protocolo y contratos globales: repositorio privado finanzas, docs/COLABORACION.md y docs/CONTRATOS.md.

@@ -2,6 +2,9 @@
 
 Una entrada por cambio, la más reciente arriba. El historial anterior está en Git.
 
+## 2026-11-29 — Docs: alineación con el protocolo común (#47)
+- AGENTS.md remite a COLABORACION §5 (conector y API de GitHub, scripts de apoyo, cierre de Issues) y a tools/docs_check.py y adopta la regla de CHANGELOG común; OPERACIONES §5 suma el dollar-quoting y la regla de no insistir tras un rechazo; la plantilla de PR pide nota de changelog y el Issue actualizado.
+
 ## 2026-11-28 — Docs: PV-08 cerrado
 - Ale corrió una descarga de Metrogas con el runner `agente` de la VM (ejecución #19, modo debug) con el mismo resultado que en `actions`; PV-08 queda hecho.
 

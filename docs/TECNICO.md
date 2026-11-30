@@ -2,7 +2,7 @@
 id: PRV-TEC
 titulo: Documento técnico de providers
 estado: vigente
-ultima_revision: 2026-11-21
+ultima_revision: 2026-11-29
 resumen: Cómo está construido el repo providers: estructura, contrato Provider, CLI, credenciales (SQLite local y Supabase/Fernet), ejecuciones gestionadas y agente, sincronización con Supabase/Airtable/Drive, extractor de PDF, navegador, configuración, pruebas y troubleshooting.
 fuentes: [código del repo, README y CLAUDE.md anteriores, esquema de Supabase (propiedad del repo finanzas)]
 relacionados: [PRV-POR, PRV-OPS, PRV-DEC, PRV-PEN]
@@ -115,9 +115,11 @@ Si un proveedor tiene varios perfiles, el programa pregunta cuál usar (con uno 
 Generar la clave: `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` y guardarla en el gestor de claves (PowerShell: `[Environment]::SetEnvironmentVariable("PROVIDERS_CREDENTIALS_KEY", $key, "User")`). Dependencias: `pip install -r requirements.txt` (Playwright ≥ 1.48, playwright-stealth, httpx, pydantic-settings, tenacity, pyairtable, google-api-python-client, cryptography, pdfplumber).
 
 ## 9. Contrato con la base (la define el repo finanzas)
-> **TL;DR:** providers lee y escribe solo estas tablas; renombrarlas exige coordinar con `aleobb/finanzas`.
+> **TL;DR:** providers lee y escribe solo lo declarado en `integrations/supabase_sync/contrato_supabase.json`; renombrar o retirar algo exige coordinar con `aleobb/finanzas`.
 
-`comprobantes`, `conceptos` (`"Identificador"`), `proveedor_portales`, `portal_perfiles`, `ejecuciones`, `ejecucion_logs`, `ejecucion_prompts`, `vm_comandos`; buckets privados `Comprobantes` (10 MB) y `ejecucion-logs` (5 MB). `programaciones` y las vistas las usa solo la web. Esquema completo y migraciones: `docs/` de `aleobb/finanzas`.
+`comprobantes`, `conceptos` (`"Identificador"`), `conceptos__proveed_r` y `proveedores` (solo embebidas al leer conceptos), `proveedor_portales`, `portal_perfiles`, `ejecuciones`, `ejecucion_logs`, `ejecucion_prompts`, `vm_comandos`; buckets privados `Comprobantes` (10 MB) y `ejecucion-logs` (5 MB). `programaciones` y las vistas las usa solo la web. Esquema completo y migraciones: `docs/` de `aleobb/finanzas`.
+
+El manifiesto declara además las columnas. `tests/test_contrato_supabase.py` comprueba que el código no use tablas, columnas escritas literalmente ni buckets que no estén en él, y en finanzas `scripts/ia/contrato_esquema.py` lo compara con el snapshot del esquema. Al agregar o retirar un uso, actualizar el manifiesto; las columnas de diccionarios armados dinámicamente (`fields`, `patch`) se declaran a mano.
 
 ## 10. Pruebas y calidad
 > **TL;DR:** `python -m pytest` y `git diff --check` antes de cerrar; línea base 249 pasaron, 30 omitidos; CI en `tests.yml`.

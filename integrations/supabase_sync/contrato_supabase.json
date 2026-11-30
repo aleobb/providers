@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "nota": "Tablas, columnas, funciones y buckets de Supabase que providers lee o escribe. El esquema lo define el repo finanzas (supabase/snapshots/schema_public.sql). Al cambiar el uso aquí, actualizar este archivo; tests/test_contrato_supabase.py verifica lo visible en el código (tablas, columnas escritas literalmente, buckets). Las columnas de diccionarios armados dinámicamente y las leídas de filas se declaran a mano. En finanzas, scripts/ia/contrato_esquema.py compara este archivo con el snapshot.",
+  "tablas": {
+    "comprobantes": ["id", "concepto_id", "fecha_vto", "prox_vto", "cierre_actual", "prox_cierre", "importe_pesos", "importe_usd", "nro_doc", "ultima_modificacion", "doc_nombre", "doc_storage_path", "doc_drive_file_id", "doc_drive_link", "doc_subido_at"],
+    "conceptos": ["id", "sub_concepto", "inhabilitado", "Identificador"],
+    "conceptos__proveed_r": [],
+    "ejecucion_logs": ["ejecucion_id", "nivel", "linea", "ts"],
+    "ejecucion_prompts": ["id", "ejecucion_id", "tipo", "mensaje", "opciones", "estado", "respuesta"],
+    "ejecuciones": ["id", "accion", "args", "estado", "resumen", "log_storage_path", "github_run_id", "agente", "heartbeat_at", "creada_at", "inicio_at", "fin_at"],
+    "portal_perfiles": ["id", "portal_id", "alias", "credenciales_enc"],
+    "proveedor_portales": ["id", "codigo", "activo", "config"],
+    "proveedores": ["nombre"],
+    "vm_comandos": ["id", "estado", "comando", "timeout_s", "expira_epoch", "firma", "agente", "inicio_at", "fin_at", "codigo_salida", "salida"]
+  },
+  "funciones": [],
+  "buckets": ["Comprobantes", "ejecucion-logs"]
+}

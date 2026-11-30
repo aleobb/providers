@@ -2,6 +2,9 @@
 
 Una entrada por cambio, la más reciente arriba. El historial anterior está en Git.
 
+## 2026-11-29 — Contrato de consumo de Supabase (#53)
+- Nuevo integrations/supabase_sync/contrato_supabase.json (10 tablas, 62 columnas, 2 buckets) y tests/test_contrato_supabase.py: el código no puede usar tablas, columnas escritas literalmente ni buckets fuera del manifiesto. TECNICO §9 lista también proveedores y conceptos__proveed_r.
+
 ## 2026-11-29 — Docs: alineación con el protocolo común (#47)
 - AGENTS.md remite a COLABORACION §5 (conector y API de GitHub, scripts de apoyo, cierre de Issues) y a tools/docs_check.py y adopta la regla de CHANGELOG común; OPERACIONES §5 suma el dollar-quoting y la regla de no insistir tras un rechazo; la plantilla de PR pide nota de changelog y el Issue actualizado.
 

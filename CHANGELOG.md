@@ -2,6 +2,9 @@
 
 Una entrada por cambio, la más reciente arriba. El historial anterior está en Git.
 
+## 2026-12-01 — CI: contrato de esquema con finanzas (#69)
+- Nuevo job contrato-esquema en tests.yml: compara contrato_supabase.json con el snapshot de finanzas leído con una clave de despliegue de solo lectura (FINANZAS_DEPLOY_KEY); se omite en PRs de forks. Probado con un PR desechable que declaraba una columna inexistente: el job falló y pytest pasó.
+
 ## 2026-11-29 — Contrato de consumo de Supabase (#53)
 - Nuevo integrations/supabase_sync/contrato_supabase.json (10 tablas, 62 columnas, 2 buckets) y tests/test_contrato_supabase.py: el código no puede usar tablas, columnas escritas literalmente ni buckets fuera del manifiesto. TECNICO §9 lista también proveedores y conceptos__proveed_r.
 

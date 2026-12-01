@@ -2,7 +2,7 @@
 id: PRV-OPS
 titulo: Operaciones de providers (agente, VM Oracle y workflows)
 estado: vigente
-ultima_revision: 2026-11-29
+ultima_revision: 2026-11-30
 resumen: Cómo operar el agente de providers: instalación y mantenimiento de la VM Oracle (KasmVNC, Cloudflare Tunnel, navegador, comandos con aprobación), línea base verificada de la VM, workflows de GitHub Actions, alta de portales y perfiles, ejecuciones fallidas y rotación de claves.
 fuentes: [deploy/oracle (scripts), workflows, línea base de la VM del 2026-11-21, README anterior de deploy/oracle]
 relacionados: [PRV-TEC, PRV-POR, PRV-DEC, PRV-PEN]
@@ -17,12 +17,12 @@ relacionados: [PRV-TEC, PRV-POR, PRV-DEC, PRV-PEN]
 
 | Workflow | Disparador | Qué hace |
 |---|---|---|
-| `tests.yml` | push/PR a `master` (salvo cambios solo de `*.md` o `docs/**`) y manual | Python 3.12, `pip install -r requirements-dev.txt -c constraints-ci.txt`, `python -m pytest -q` |
+| `tests.yml` | push/PR a `master` (salvo cambios solo de `*.md` o `docs/**`) y manual | Python 3.12, `pip install -r requirements-dev.txt -c constraints-ci.txt`, `python -m pytest -q`; job `contrato-esquema`: compara el manifiesto con el snapshot de finanzas (clave de solo lectura `FINANZAS_DEPLOY_KEY`, se omite en forks) |
 | `auditoria-dependencias.yml` | lunes 07:00 UTC y manual | `pip-audit` sobre `constraints-ci.txt` y sobre lo que resolvería `requirements.txt`; si hay vulnerabilidades falla y GitHub avisa por mail (sin PRs ni ramas) |
 | `ejecutar-ejecucion.yml` | `workflow_dispatch` con `ejecucion_id` (lo dispara el Worker de finanzas) | `playwright install chrome --with-deps`, `python agent.py --ejecucion <id>`; solo portales de nube sin 2FA/captcha; timeout 30 min; run-name «Ejecución <id>» |
 | `docs-check.yml` | cambios en `docs/**`, `AGENTS.md`, `README.md`, `CHANGELOG.md` | `python tools/docs_check.py` |
 
-Secrets del repo: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `PROVIDERS_CREDENTIALS_KEY`; opcionales `GOOGLE_DRIVE_FOLDER_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`. Los secrets de credenciales planas del flujo mensual (`EDENOR_*`, `METROGAS_*`, `EDESUR_*`, `TELECENTRO_*`, `CLARO_*`, `VISA_*`, `MASTERCARD_*`) ya no se usan: borrarlos si quedan. Versiones de acciones: `checkout`, `setup-python` y `upload-artifact` en v6.
+Secrets del repo: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `PROVIDERS_CREDENTIALS_KEY`, `FINANZAS_DEPLOY_KEY` (solo lectura de finanzas, solo para el job `contrato-esquema`; rotación en finanzas `docs/OPERACIONES.md` §5); opcionales `GOOGLE_DRIVE_FOLDER_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`. Los secrets de credenciales planas del flujo mensual (`EDENOR_*`, `METROGAS_*`, `EDESUR_*`, `TELECENTRO_*`, `CLARO_*`, `VISA_*`, `MASTERCARD_*`) ya no se usan: borrarlos si quedan. Versiones de acciones: `checkout`, `setup-python` y `upload-artifact` en v6.
 
 ## 2. VM Oracle: datos y línea base
 > **TL;DR:** Ubuntu 24.04 ARM, 2 CPU, 11 GiB, sin swap ni Docker; servicios `kasmvnc`, `cloudflared` y `providers-agent` activos; apagada de 23:45 a 06:45 (hora Buenos Aires) por el Resource Scheduler.

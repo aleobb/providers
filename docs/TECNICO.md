@@ -2,7 +2,7 @@
 id: PRV-TEC
 titulo: Documento técnico de providers
 estado: vigente
-ultima_revision: 2026-11-29
+ultima_revision: 2026-11-30
 resumen: Cómo está construido el repo providers: estructura, contrato Provider, CLI, credenciales (SQLite local y Supabase/Fernet), ejecuciones gestionadas y agente, sincronización con Supabase/Airtable/Drive, extractor de PDF, navegador, configuración, pruebas y troubleshooting.
 fuentes: [código del repo, README y CLAUDE.md anteriores, esquema de Supabase (propiedad del repo finanzas)]
 relacionados: [PRV-POR, PRV-OPS, PRV-DEC, PRV-PEN]
@@ -108,6 +108,7 @@ Si un proveedor tiene varios perfiles, el programa pregunta cuál usar (con uno 
 | `PROVIDERS_CREDENTIALS_KEY` | Clave Fernet (entorno del proceso; en la VM `~/.providers-agent.env`; en Actions, secret) |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Sincronización y agente (acceso total: cuidarla) |
 | `VM_APPROVAL_KEY` | Verifica la firma de los comandos de la VM |
+| `FINANZAS_DEPLOY_KEY` | Solo CI (secret de Actions): clave de despliegue de solo lectura de finanzas para el contrato de esquema; rotación en `docs/OPERACIONES.md` §5 de finanzas |
 | `GOOGLE_DRIVE_FOLDER_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` | Drive (opcional) |
 | `AIRTABLE_*` | Airtable (opcional) |
 | `PROVIDERS_BROWSER_CHANNEL`, `PROVIDERS_BROWSER_EXECUTABLE`, `PROVIDERS_PROFILE_FALLBACK`, `PROVIDERS_PROMPT_TIMEOUT`, `AGENT_NAME`, `AGENT_RUN_TIMEOUT_MIN`, `MEDIFE_STEALTH_ENABLED`, `VISA_BANCO`, `MASTERCARD_BANCO` | Ajustes no secretos |
@@ -119,7 +120,7 @@ Generar la clave: `python -c "from cryptography.fernet import Fernet; print(Fern
 
 `comprobantes`, `conceptos` (`"Identificador"`), `conceptos__proveed_r` y `proveedores` (solo embebidas al leer conceptos), `proveedor_portales`, `portal_perfiles`, `ejecuciones`, `ejecucion_logs`, `ejecucion_prompts`, `vm_comandos`; buckets privados `Comprobantes` (10 MB) y `ejecucion-logs` (5 MB). `programaciones` y las vistas las usa solo la web. Esquema completo y migraciones: `docs/` de `aleobb/finanzas`.
 
-El manifiesto declara además las columnas. `tests/test_contrato_supabase.py` comprueba que el código no use tablas, columnas escritas literalmente ni buckets que no estén en él, y en finanzas `scripts/ia/contrato_esquema.py` lo compara con el snapshot del esquema. Al agregar o retirar un uso, actualizar el manifiesto; las columnas de diccionarios armados dinámicamente (`fields`, `patch`) se declaran a mano.
+El manifiesto declara además las columnas. `tests/test_contrato_supabase.py` comprueba que el código no use tablas, columnas escritas literalmente ni buckets que no estén en él, y en finanzas `scripts/ia/contrato_esquema.py` lo compara con el snapshot del esquema y con las migraciones. Ese chequeo corre en el CI de ambos repos: el job `contrato-esquema` de `tests.yml` lee el snapshot de finanzas con una clave de despliegue de solo lectura (`FINANZAS_DEPLOY_KEY`) y se omite en PRs de forks; el CI de finanzas lee este repo, que es público. Al agregar o retirar un uso, actualizar el manifiesto; las columnas de diccionarios armados dinámicamente (`fields`, `patch`) se declaran a mano.
 
 ## 10. Pruebas y calidad
 > **TL;DR:** `python -m pytest` y `git diff --check` antes de cerrar; línea base 249 pasaron, 30 omitidos; CI en `tests.yml`.

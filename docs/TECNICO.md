@@ -2,10 +2,10 @@
 id: PRV-TEC
 titulo: Documento técnico de providers
 estado: vigente
-ultima_revision: 2026-11-30
+ultima_revision: 2026-12-08
 resumen: Cómo está construido el repo providers: estructura, contrato Provider, CLI, credenciales (SQLite local y Supabase/Fernet), ejecuciones gestionadas y agente, sincronización con Supabase/Airtable/Drive, extractor de PDF, navegador, configuración, pruebas y troubleshooting.
 fuentes: [código del repo, README y CLAUDE.md anteriores, esquema de Supabase (propiedad del repo finanzas)]
-relacionados: [PRV-POR, PRV-OPS, PRV-DEC, PRV-PEN]
+relacionados: [PRV-POR, PRV-OPS, PRV-PEN]
 ---
 
 # Técnico

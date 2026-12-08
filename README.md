@@ -30,7 +30,7 @@ python agent.py                                        # agente de la interfaz w
 Las facturas se guardan en `facturas/`. Todos los flags, las credenciales, la sincronización y el extractor de PDF están en `docs/TECNICO.md`.
 
 ## Documentación
-Documentación técnica propia: `AGENTS.md` (guía para asistentes de IA y reglas), `docs/` (índice en `docs/README.md`: técnico, portales, operaciones, decisiones, pendientes) y `CHANGELOG.md`. Despliegue del agente en la VM Oracle: `docs/OPERACIONES.md`.
+Documentación técnica propia: `AGENTS.md` (guía para asistentes de IA y reglas), `docs/` (índice en `docs/README.md`: técnico, portales, operaciones, pendientes) y `CHANGELOG.md`. Despliegue del agente en la VM Oracle: `docs/OPERACIONES.md`.
 
 ## Desarrollo
 `pip install pytest` y `python -m pytest` (CI en `.github/workflows/tests.yml`). Las pruebas compartidas están en `tests/` y las de cada portal en `providers/<portal>/tests/`.

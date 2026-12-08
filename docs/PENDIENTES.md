@@ -2,10 +2,10 @@
 id: PRV-PEN
 titulo: Pendientes de providers
 estado: obsoleto
-ultima_revision: 2026-11-28
+ultima_revision: 2026-12-08
 resumen: Referencia al backlog centralizado; contenido anterior en Git.
 fuentes: [pedidos de Ale 2026-11, línea base de la VM 2026-11-21]
-relacionados: [PRV-TEC, PRV-POR, PRV-OPS, PRV-DEC]
+relacionados: [PRV-TEC, PRV-POR, PRV-OPS]
 ---
 
 # Pendientes

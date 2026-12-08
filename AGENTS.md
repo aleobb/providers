@@ -12,7 +12,7 @@ Cada documento tiene `resumen` en el frontmatter y un **TL;DR** por sección.
 | Entender la arquitectura, el CLI, las credenciales, las ejecuciones, el extractor o depurar | `docs/TECNICO.md` |
 | Tocar un portal o agregar uno nuevo | `docs/PORTALES.md` |
 | Operar la VM, el agente, los workflows, los comandos aprobados o rotar claves | `docs/OPERACIONES.md` |
-| Saber por qué algo es como es | `docs/DECISIONES.md` |
+| Saber por qué algo es como es | el documento del tema (`TECNICO.md`, `PORTALES.md`, `OPERACIONES.md`) y `CHANGELOG.md`; lo anterior está en Git |
 | Saber qué falta | [Issues centrales](https://github.com/aleobb/finanzas/issues) |
 | Cambios recientes | `CHANGELOG.md` (lo más reciente arriba) |
 

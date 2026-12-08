@@ -2,10 +2,10 @@
 id: PRV-OPS
 titulo: Operaciones de providers (agente, VM Oracle y workflows)
 estado: vigente
-ultima_revision: 2026-11-30
+ultima_revision: 2026-12-08
 resumen: Cómo operar el agente de providers: instalación y mantenimiento de la VM Oracle (KasmVNC, Cloudflare Tunnel, navegador, comandos con aprobación), línea base verificada de la VM, workflows de GitHub Actions, alta de portales y perfiles, ejecuciones fallidas y rotación de claves.
 fuentes: [deploy/oracle (scripts), workflows, línea base de la VM del 2026-11-21, README anterior de deploy/oracle]
-relacionados: [PRV-TEC, PRV-POR, PRV-DEC, PRV-PEN]
+relacionados: [PRV-TEC, PRV-POR, PRV-PEN]
 ---
 
 # Operaciones

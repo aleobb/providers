@@ -2,6 +2,10 @@
 
 Una entrada por cambio, la más reciente arriba. El historial anterior está en Git.
 
+## 2026-12-08 — Cada PR agrega su entrada de CHANGELOG (#85)
+- `AGENTS.md` y la plantilla de PR piden la entrada propia en `CHANGELOG.md`, en lugar de una nota para consolidar después (mismo criterio que finanzas)
+- Se retiró `docs/DECISIONES.md`: su contenido ya figuraba en `TECNICO.md`, `PORTALES.md`, `OPERACIONES.md` y `AGENTS.md` (#10)
+
 ## 2026-12-01 — CI: contrato de esquema con finanzas (#69)
 - Nuevo job contrato-esquema en tests.yml: compara contrato_supabase.json con el snapshot de finanzas leído con una clave de despliegue de solo lectura (FINANZAS_DEPLOY_KEY); se omite en PRs de forks. Probado con un PR desechable que declaraba una columna inexistente: el job falló y pytest pasó.
 

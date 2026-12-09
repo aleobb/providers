@@ -6,6 +6,7 @@ Identificador task/N. Registrar enlace al PR en el Issue privado; no publicar da
 ## Pruebas
 - [ ] pytest y comprobaciones aplicables
 - [ ] Documentación afectada actualizada
+- [ ] Entrada propia en `CHANGELOG.md`
 - [ ] Cuerpo del Issue actualizado (Estado y sección Avance)
 - [ ] Reservas y dependencias verificadas
 - [ ] Contratos compatibles si aplica
@@ -16,6 +17,6 @@ Identificador task/N. Registrar enlace al PR en el Issue privado; no publicar da
 - Sin impacto: <justificación concreta>
 
 ## Nota para el changelog
-Una o dos líneas aptas para consolidar (el PR no edita `CHANGELOG.md`).
+Resumen de la entrada que el PR agrega a `CHANGELOG.md` (una o dos líneas, sin datos privados).
 
 ## Riesgos y despliegue

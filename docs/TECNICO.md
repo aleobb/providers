@@ -1,14 +1,16 @@
 ---
 id: PRV-TEC
 titulo: Documento técnico de providers
-estado: vigente
-ultima_revision: 2026-12-08
+estado: obsoleto
+ultima_revision: 2026-12-10
 resumen: Cómo está construido el repo providers: estructura, contrato Provider, CLI, credenciales (SQLite local y Supabase/Fernet), ejecuciones gestionadas y agente, sincronización con Supabase/Airtable/Drive, extractor de PDF, navegador, configuración, pruebas y troubleshooting.
 fuentes: [código del repo, README y CLAUDE.md anteriores, esquema de Supabase (propiedad del repo finanzas)]
-relacionados: [PRV-POR, PRV-OPS, PRV-PEN]
+relacionados: [PRV-00]
 ---
 
 # Técnico
+
+> **Documento congelado:** Este repositorio **fue absorbido por `aleobb/finanzas`** (carpeta `apps/providers/`, repo privado) el 2026-12-10 y está **decomisado**: no se mantiene, no se despliega y no debe usarse ni modificarse. La documentación vigente está en `docs/PROVIDERS.md` y `docs/PORTALES.md` de ese repo. Las referencias a `OPERACIONES.md` y `PENDIENTES.md` de este repo ya no valen (se retiraron).
 
 > Cada sección empieza con un **TL;DR**. ⚠ = no verificado. Nunca se documentan valores de secretos.
 

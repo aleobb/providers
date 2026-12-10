@@ -2,6 +2,10 @@
 
 Una entrada por cambio, la más reciente arriba. El historial anterior está en Git.
 
+## 2026-12-10 — Repo decomisado (absorbido por finanzas, #86)
+
+- Providers pasa a `apps/providers/` de `aleobb/finanzas`. Este repo queda congelado: README y AGENTS avisan del decomiso, se retiran `docs/OPERACIONES.md` y `docs/PENDIENTES.md` (información sensible y obsoleta) y los workflows (nada corre desde aquí).
+
 ## 2026-12-08 — Cada PR agrega su entrada de CHANGELOG (#85)
 - `AGENTS.md` y la plantilla de PR piden la entrada propia en `CHANGELOG.md`, en lugar de una nota para consolidar después (mismo criterio que finanzas)
 - Se retiró `docs/DECISIONES.md`: su contenido ya figuraba en `TECNICO.md`, `PORTALES.md`, `OPERACIONES.md` y `AGENTS.md` (#10)

@@ -1,14 +1,16 @@
 ---
 id: PRV-POR
 titulo: Portales de proveedores y cómo agregar uno
-estado: vigente
-ultima_revision: 2026-11-21
+estado: obsoleto
+ultima_revision: 2026-12-10
 resumen: Notas técnicas de cada portal soportado (Aysa, Claro, Edenor, Edesur, Mastercard, Medifé, Metrogas, Telecentro, Visa: login, API, descarga, particularidades) y guía paso a paso para agregar un portal nuevo.
 fuentes: [código de providers/<portal>/, CLAUDE.md y README anteriores]
-relacionados: [PRV-TEC, PRV-OPS, PRV-PEN]
+relacionados: [PRV-00]
 ---
 
 # Portales
+
+> **Documento congelado:** Este repositorio **fue absorbido por `aleobb/finanzas`** (carpeta `apps/providers/`, repo privado) el 2026-12-10 y está **decomisado**: no se mantiene, no se despliega y no debe usarse ni modificarse. La documentación vigente está en `docs/PROVIDERS.md` y `docs/PORTALES.md` de ese repo. Las referencias a `OPERACIONES.md` y `PENDIENTES.md` de este repo ya no valen (se retiraron).
 
 > Cada sección empieza con un **TL;DR**. Estado de validación de punta a punta vía interfaz web (2026-11-19): solo Metrogas tiene una descarga exitosa registrada; los demás están sin validar (ver `PENDIENTES.md`).
 
